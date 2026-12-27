@@ -189,3 +189,36 @@ h1 { margin: 0 0 14px; font-size: clamp(42px, 7vw, 68px); line-height: 1.03; }
   .site-nav img { height: 24px; }
   .nav-back { font-size: 13px; }
 }
+
+
+/* Match the homepage App Store button on all guides. */
+.guide-cta .app-store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  background: white;
+  color: var(--forest);
+  padding: 14px 24px;
+  border-radius: 18px;
+  text-decoration: none;
+  line-height: 1.25;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  transition: transform .2s, box-shadow .2s;
+}
+.guide-cta .app-store-btn:hover { color: var(--forest); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.guide-cta .app-store-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.guide-cta .app-store-icon { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; }
+.guide-cta .app-store-text { text-align: left; min-width: 0; }
+.guide-cta .app-store-text small { display: block; font-size: 11px; color: rgba(30,48,30,.72); font-weight: 400; }
+.guide-cta .app-store-text strong { display: block; font-size: 18px; font-weight: 700; }
+@media (max-width: 420px) {
+  .guide-cta { padding: 20px; }
+  .guide-cta .app-store-btn { padding: 12px 14px; gap: 10px; }
+  .guide-cta .app-store-icon { width: 36px; height: 36px; }
+  .guide-cta .app-store-text strong { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-cta .app-store-btn { transition: none; }
+  .guide-cta .app-store-btn:hover { transform: none; }
+}
