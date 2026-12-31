@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+<meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Brag Blog | Career, life &amp; celebrating your wins</title>
   <meta name="description" content="Personal reflections and practical advice on career growth, everyday wins, confidence, and giving yourself credit. Read articles and helpful guides from BRAG." />
@@ -12,64 +12,63 @@
   <meta property="og:url" content="https://bragbag.app/blog/" />
   <meta property="og:image" content="https://bragbag.app/images/social-share.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" href="../images/icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../pages.css" />
+  <link rel="icon" type="image/png" href="/images/icon.png" />
+
+
+
+
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"The Brag Blog","url":"https://bragbag.app/blog/","description":"Personal reflections and practical advice on career, life, and recognizing wins.","publisher":{"@type":"Organization","name":"BRAG","url":"https://bragbag.app/"},"blogPost":[{"@type":"BlogPosting","headline":"Does it count as a win if it's just your job?","url":"https://bragbag.app/blog/does-it-count-as-a-win/","datePublished":"2026-12-26","author":{"@type":"Person","name":"Nicole"}}]}</script>
-  <style>
-    .blog-shell { width: min(100% - 36px, 960px); }
-    .blog-hero { margin-bottom: 48px; }
-    .blog-hero h1 { color: var(--forest); }
-    .blog-hero .lede { max-width: 570px; }
-    .blog-section-title { font-size: clamp(25px, 4vw, 34px); margin: 0 0 18px; line-height: 1.2; }
-    .article-feature { display: block; padding: clamp(24px, 5vw, 50px); background: var(--forest); color: white; border-radius: 28px; text-decoration: none; box-shadow: 0 16px 45px rgba(30,48,30,.15); transition: transform .2s, box-shadow .2s; }
-    .article-feature:hover { color: white; transform: translateY(-3px); box-shadow: 0 20px 55px rgba(30,48,30,.2); }
-    .article-feature:focus-visible, .reading-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-    .post-meta { font-size: 13px; font-weight: 600; color: var(--warm); margin: 0 0 16px; }
-    .article-feature h3 { margin: 0 0 12px; font-family: 'Fraunces', serif; font-size: clamp(30px, 6vw, 48px); line-height: 1.15; max-width: 690px; }
-    .article-feature p:not(.post-meta) { margin: 0 0 22px; color: rgba(255,255,255,.82); max-width: 590px; font-size: 16px; }
-    .article-feature .read-link { color: var(--warm); font-weight: 600; font-size: 15px; }
-    .blog-guides { margin-top: 48px; }
-    .reading-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .reading-card { display: flex; flex-direction: column; padding: 23px; background: rgba(255,253,248,.9); border: 1px solid rgba(30,48,30,.1); color: var(--forest); border-radius: 22px; text-decoration: none; transition: transform .2s; }
-    .reading-card:hover { transform: translateY(-2px); color: var(--forest); }
-    .reading-card h3 { margin: 0 0 9px; font-family: 'Fraunces', serif; font-size: 23px; line-height: 1.2; }
-    .reading-card p { font-size: 15px; color: rgba(30,48,30,.75); line-height: 1.55; margin: 0 0 18px; }
-    .reading-card .read-link { margin-top: auto; font-size: 14px; color: var(--sage); font-weight: 700; }
-    @media(max-width: 700px) { .reading-grid { grid-template-columns: 1fr; } .blog-hero { margin-bottom: 34px; } .blog-guides { margin-top: 36px; } }
-    @media(prefers-reduced-motion: reduce) { .article-feature, .reading-card { transition: none; } .article-feature:hover, .reading-card:hover { transform: none; } }
-  </style>
+  <link rel="stylesheet" href="/assets/brag-site/site.css">
+  <script defer src="/assets/analytics-config.js"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script src="/assets/brag-site/site.js" defer></script>
 </head>
-<body>
-  <nav class="site-nav" aria-label="Main navigation">
-    <a href="../" aria-label="BRAG home"><img src="../images/logo.png" alt="BRAG" /></a>
-    <a class="nav-back" href="../">← Back to BRAG</a>
-  </nav>
-  <main class="page-shell blog-shell">
-    <header class="page-hero blog-hero">
-      <h1>The Brag Blog<span style="color:var(--sage)">.</span></h1>
-      <p class="lede">Thoughts and practical advice on career, life, and giving yourself the credit you deserve.</p>
-    </header>
-    <section aria-labelledby="latest-title">
-      <h2 class="blog-section-title" id="latest-title">Latest article</h2>
-      <a class="article-feature" href="does-it-count-as-a-win/">
-        <p class="post-meta">Career &amp; personal growth · 3 min read</p>
-        <h3>Does it count as a win if it's just your job?</h3>
-        <p>Why doing what’s expected of you is still worth celebrating, and three ways to get better at recognizing your own wins.</p>
-        <span class="read-link">Read the article →</span>
-      </a>
-    </section>
-    <section class="blog-guides" id="guides" aria-labelledby="guides-title">
-      <h2 class="blog-section-title" id="guides-title">Practical guides</h2>
-      <div class="reading-grid">
-        <a class="reading-card" href="../track-your-wins/"><h3>How to track your wins</h3><p>A simple way to notice progress without turning it into another chore.</p><span class="read-link">Read the guide →</span></a>
-        <a class="reading-card" href="../brag-book/"><h3>What is a brag book?</h3><p>What belongs in one, why it helps, and how to make yours useful.</p><span class="read-link">Read the guide →</span></a>
-        <a class="reading-card" href="../performance-review-accomplishments/"><h3>Prepare for a performance review</h3><p>Walk into your next review with real examples already in hand.</p><span class="read-link">Read the guide →</span></a>
+<body data-page="blog">
+<header class="site-header index-header">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo" aria-label="Brag home"><img src="/images/logo.png" width="1025" height="1025" alt="Brag."></a>
+    <nav class="index-spread" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/features/">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+    </nav>
+    <a href="https://apps.apple.com/us/app/brag/id6760629486" class="button header-download">Get Brag <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+</header>
+<div class="site-sheet">
+<main id="blog" class="page interior blog-page">
+  <header class="blog-heading wrap">
+    <h1>The Brag Blog<span>.</span></h1>
+    <p>Thoughts and practical advice on career, life, and giving yourself the credit you deserve.</p>
+  </header>
+  <section class="blog-feature wrap" aria-labelledby="latest-post">
+    <a href="/blog/does-it-count-as-a-win/" class="featured-story">
+      <div class="story-art" aria-hidden="true">
+        <div class="paper-shadow"></div>
+        <div class="story-paper"><p>“Well, that's<br>just my job.”</p><span class="paper-mark"><img src="/images/logo.png" alt="" width="1025" height="1025"></span></div>
       </div>
-    </section>
-  </main>
-  <footer class="page-footer"><nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav><p>© 2026 BRAG. Your wins deserve to be remembered.</p></footer>
+      <div class="story-copy"><div class="story-meta">Career &amp; personal growth · 3 min read</div><h2 id="latest-post">Does it count as a win if it's just your job?</h2><p>Why doing what’s expected of you is still worth celebrating, and three ways to get better at recognizing your own wins.</p><span class="story-read">Read the article <span aria-hidden="true">↗</span></span></div>
+    </a>
+  </section>
+  <section class="blog-guides wrap" aria-labelledby="guides-heading">
+    <h2 id="guides-heading">Practical guides</h2>
+    <div class="guide-rows">
+      <a href="/track-your-wins/" class="guide-row"><div><h3>How to track your wins</h3><p>A simple way to notice progress without turning it into another chore.</p></div><span aria-hidden="true">↗</span></a>
+      <a href="/brag-book/" class="guide-row"><div><h3>What is a brag book?</h3><p>What belongs in one, why it helps, and how to make yours useful.</p></div><span aria-hidden="true">↗</span></a>
+      <a href="/performance-review-accomplishments/" class="guide-row"><div><h3>Prepare for a performance review</h3><p>Walk into your next review with real examples already in hand.</p></div><span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-layout">
+    <div class="footer-brand"><a class="logo" href="/" aria-label="Brag home"><img src="/images/logo.png" width="1025" height="1025" alt="Brag."></a><p>Made for all your wins.</p></div>
+    <div class="footer-nav"><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a></div>
+    <div class="footer-nav"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/support/">Support</a></div>
+    <p class="credits">Icons: <a href="https://www.streamlinehq.com/">Streamline Emojis</a> (CC BY 4.0).</p>
+  </div>
+</footer>
+</div>
 </body>
 </html>

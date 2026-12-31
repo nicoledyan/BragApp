@@ -1,0 +1,5 @@
+# Source-only files are omitted from the current branch-based Pages site.
+exclude:
+  - REVIEW.md
+  - scripts
+  - dist

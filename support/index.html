@@ -7,28 +7,39 @@
   <meta name="description" content="Get help with Brag, your account, or your subscription." />
   <link rel="canonical" href="https://bragbag.app/support/" />
   <link rel="icon" type="image/png" href="../images/icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../pages.css" />
+  <link rel="stylesheet" href="/assets/brag-site/site.css" />
+  <script defer src="../assets/analytics-config.js"></script>
+  <script defer src="../assets/analytics.js"></script>
+  <script defer src="../assets/site.js"></script>
+  <script defer src="/assets/brag-site/site.js"></script>
 </head>
-<body>
-  <nav class="site-nav" aria-label="Main navigation">
-    <a href="../" aria-label="Brag home"><img src="../images/logo.png" alt="Brag" /></a>
-    <a class="nav-back" href="../">← Back to Brag</a>
-  </nav>
-  <main class="page-shell">
-    <header class="page-hero">
-      <div class="eyebrow">We’re here to help</div>
+<body data-page="support">
+<header class="site-header index-header">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo" aria-label="Brag home"><img src="/images/logo.png" width="1025" height="1025" alt="Brag."></a>
+    <nav class="index-spread" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/features/">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a href="https://apps.apple.com/us/app/brag/id6760629486" class="button header-download">Get Brag <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+</header>
+<div class="site-sheet">
+<main id="support" class="page interior support-page">
+    <header class="wrap support-heading">
+      <div class="story-meta">We’re here to help</div>
       <h1>Support for Brag</h1>
-      <p class="lede">Having trouble, have a question, or want to share an idea? You’re in the right place.</p>
+      <p class="support-lede">Having trouble, have a question, or want to share an idea? You’re in the right place.</p>
     </header>
-    <section class="email-panel">
+    <section class="wrap email-panel">
       <h2>Email Brag support</h2>
       <p>Brag is independently built and supported. Send a quick description of what’s happening, and include screenshots if they would help.</p>
-      <a class="email-button" href="mailto:apps.bynicole@gmail.com?subject=Brag%20Support">Email Brag Support</a>
+      <a class="button email-button" href="mailto:apps.bynicole@gmail.com?subject=Brag%20Support">Email Brag Support</a>
     </section>
-    <section class="support-grid" aria-label="Support topics">
+    <section class="wrap support-grid" aria-label="Support topics">
       <article class="support-card">
         <div class="support-icon" aria-hidden="true">↻</div>
         <h2>Restore a purchase</h2>
@@ -56,6 +67,14 @@
       </article>
     </section>
   </main>
-  <footer class="page-footer"><nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav><p>© 2026 Brag. Your wins deserve to be remembered.</p></footer>
+<footer class="site-footer">
+  <div class="wrap footer-layout">
+    <div class="footer-brand"><a class="logo" href="/" aria-label="Brag home"><img src="/images/logo.png" width="1025" height="1025" alt="Brag."></a><p>Made for all your wins.</p></div>
+    <div class="footer-nav"><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a></div>
+    <div class="footer-nav"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/support/" aria-current="page">Support</a></div>
+    <p class="credits">Icons: <a href="https://www.streamlinehq.com/">Streamline Emojis</a> (CC BY 4.0).</p>
+  </div>
+</footer>
+</div>
 </body>
 </html>

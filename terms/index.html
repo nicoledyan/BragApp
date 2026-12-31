@@ -7,24 +7,35 @@
   <meta name="description" content="The terms that apply when you use the Brag app." />
   <link rel="canonical" href="https://bragbag.app/terms/" />
   <link rel="icon" type="image/png" href="../images/icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../pages.css" />
+  <link rel="stylesheet" href="/assets/brag-site/site.css" />
+  <script defer src="../assets/analytics-config.js"></script>
+  <script defer src="../assets/analytics.js"></script>
+  <script defer src="../assets/site.js"></script>
+  <script defer src="/assets/brag-site/site.js"></script>
 </head>
-<body>
-  <nav class="site-nav" aria-label="Main navigation">
-    <a href="../" aria-label="Brag home"><img src="../images/logo.png" alt="Brag" /></a>
-    <a class="nav-back" href="../">← Back to Brag</a>
-  </nav>
-  <main class="page-shell">
-    <header class="page-hero">
-      <div class="eyebrow">The fine print, made clear</div>
+<body data-page="terms">
+<header class="site-header index-header">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo" aria-label="Brag home"><img src="/images/logo.png" width="1025" height="1025" alt="Brag."></a>
+    <nav class="index-spread" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/features/">Features</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a href="https://apps.apple.com/us/app/brag/id6760629486" class="button header-download">Get Brag <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+</header>
+<div class="site-sheet">
+<main id="post" class="page interior post-page legal-page">
+    <header class="post-heading">
+      <div class="story-meta">The fine print, made clear</div>
       <h1>Terms of Service</h1>
-      <p class="lede">The agreement between you and Brag when you use the app.</p>
-      <p class="updated"><em>Last updated May 2026</em></p>
+      <p class="legal-lede">The agreement between you and Brag when you use the app.</p>
+      <p class="post-date legal-date"><em>Last updated May 2026</em></p>
     </header>
-    <article class="content-card">
+    <article class="post-body">
       <p>Please read these Terms of Service before using Brag. By creating an account or using the app, you agree to these terms.</p>
       <h2>Eligibility</h2>
       <p>You must be at least 13 years old to use the app. By using Brag, you confirm you meet this requirement.</p>
@@ -65,6 +76,14 @@
       <p>Contact: <a href="mailto:apps.bynicole@gmail.com">apps.bynicole@gmail.com</a></p>
     </article>
   </main>
-  <footer class="page-footer"><nav><a href="../privacy/">Privacy</a><a href="../support/">Support</a></nav><p>© 2026 Brag. Your wins deserve to be remembered.</p></footer>
+<footer class="site-footer">
+  <div class="wrap footer-layout">
+    <div class="footer-brand"><a class="logo" href="/" aria-label="Brag home"><img src="/images/logo.png" width="1025" height="1025" alt="Brag."></a><p>Made for all your wins.</p></div>
+    <div class="footer-nav"><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a></div>
+    <div class="footer-nav"><a href="/privacy/">Privacy Policy</a><a href="/terms/" aria-current="page">Terms of Service</a><a href="/support/">Support</a></div>
+    <p class="credits">Icons: <a href="https://www.streamlinehq.com/">Streamline Emojis</a> (CC BY 4.0).</p>
+  </div>
+</footer>
+</div>
 </body>
 </html>
