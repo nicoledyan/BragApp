@@ -509,16 +509,8 @@ body:has(.index-header) .page{scroll-margin-top:90px}
 }
 @media(max-width:360px){.index-header .nav-inner>.logo{width:80px;height:48px}.index-header .nav-inner>.logo img{width:80px;height:80px;transform:translateY(-14px)}.index-header .header-download{font-size:.77rem;padding:.5rem .55rem}.index-spread a{padding:0 .2rem;font-size:.8rem}.site-sheet .wrap{width:calc(100% - 1.5rem)}}
 
-/* Existing website analytics consent controls and legacy section anchors. */
-.analytics-choice { position: fixed; z-index: 1000; bottom: 16px; right: 16px; width: min(390px, calc(100% - 32px)); padding: 22px; border-radius: 18px; border: 1px solid #b7c4ac; background: #fffdf8; color: #1e301e; box-shadow: 0 8px 35px #1e301e26; font: 14px/1.55 "DM Sans", sans-serif; }
-.analytics-choice[hidden] { display: none; }
-.analytics-choice p { margin: 0 0 12px; }
-.analytics-choice p:first-child { font-weight: 700; }
-.analytics-choice a { color: #365336; text-decoration: underline; }
-.analytics-choice div { display: flex; flex-wrap: wrap; gap: 10px; }
-.analytics-choice button { padding: 10px 15px; border: 1px solid #1e301e; border-radius: 999px; color: #fffdf8; background: #1e301e; font: 600 13px "DM Sans", sans-serif; cursor: pointer; }
-.analytics-choice button:last-child { background: transparent; color: #1e301e; }
-.analytics-settings { display: block; margin: 16px auto 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+/* Legacy section anchors. */
+[data-website-analytics-settings] button[hidden]{display:none}
 #top,#download,#guides-heading,#reviews,#bag-heading{scroll-margin-top:102px}
 @media(max-width:767px){#top,#download,#guides-heading,#reviews,#bag-heading{scroll-margin-top:115px}}
 

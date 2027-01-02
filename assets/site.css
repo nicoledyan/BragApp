@@ -14,15 +14,6 @@
 .guide-product img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid #c2cfbc; }
 .guide-product figcaption { margin-top: 10px; font-size: 12px; color: #405740; line-height: 1.5; }
 [id] { scroll-margin-top: 95px; }
-.analytics-choice { position: fixed; z-index: 1000; bottom: 16px; right: 16px; width: min(390px, calc(100% - 32px)); padding: 22px; border-radius: 18px; border: 1px solid #b7c4ac; background: #fffdf8; color: #1e301e; box-shadow: 0 8px 35px #1e301e26; font: 14px/1.55 Inter, sans-serif; }
-.analytics-choice[hidden] { display: none; }
-.analytics-choice p { margin: 0 0 12px; }
-.analytics-choice p:first-child { font-weight: 700; }
-.analytics-choice a { color: #365336; text-decoration: underline; }
-.analytics-choice div { display: flex; flex-wrap: wrap; gap: 10px; }
-.analytics-choice button { padding: 10px 15px; border: 1px solid #1e301e; border-radius: 999px; color: #fffdf8; background: #1e301e; font: 600 13px Inter, sans-serif; cursor: pointer; }
-.analytics-choice button:last-child { background: transparent; color: #1e301e; }
-.analytics-settings { display: block; margin: 16px auto 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 :where(button, a):focus-visible { outline: 3px solid #4a98a8; outline-offset: 4px; }
 @media (max-width: 560px) { .guide-product { grid-template-columns: 1fr; } .guide-product figure { width: min(100%, 230px); margin: 0 auto; } }
 

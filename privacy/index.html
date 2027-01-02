@@ -8,7 +8,6 @@
   <link rel="canonical" href="https://bragbag.app/privacy/" />
   <link rel="icon" type="image/png" href="../images/icon.png" />
   <link rel="stylesheet" href="/assets/brag-site/site.css" />
-  <script defer src="../assets/analytics-config.js"></script>
   <script defer src="../assets/analytics.js"></script>
   <script defer src="../assets/site.js"></script>
   <script defer src="/assets/brag-site/site.js"></script>
@@ -33,14 +32,18 @@
       <div class="story-meta">Your privacy matters</div>
       <h1>Privacy Policy</h1>
       <p class="legal-lede">What Brag collects, why it’s needed, and the choices you have.</p>
-      <p class="post-date legal-date"><em>Last updated November 6, 2026</em></p>
+      <p class="post-date legal-date"><em>Last updated January 1, 2027</em></p>
     </header>
     <article class="post-body">
       <p>Brag is a personal win journal for iOS. This policy explains what data is collected, how it is used, and your rights over it.</p>
-      <h2 id="website-analytics">Optional website analytics</h2>
-      <p>On bragbag.app, you can allow or decline optional website analytics. If you allow it, PostHog receives page paths, referring website domains, campaign labels, browser and device information, and interactions with App Store buttons and the public templates. An anonymous browser identifier is stored in local storage to understand repeat visits. Network requests also expose connection information to the service.</p>
-      <p>Website analytics does not record your screen, copy your clipboard contents, or connect your browser activity to a BRAG app account. Full URL query strings and fragments are removed from events. Only source, medium, and campaign labels in the supported campaign format are retained.</p>
-      <p>Choosing “No thanks” prevents the website analytics SDK from loading. You can change your choice using “Website analytics choices” in the footer. Declining later stops collection and clears the SDK’s persisted browser data; it does not erase events already received. Your choice is stored locally so the website can remember it.</p>
+      <h2 id="website-analytics">Website analytics</h2>
+      <p>We use Cloudflare Web Analytics on bragbag.app to understand which pages and blog posts are visited, referring websites, broad device and browser information, and page performance. We use these aggregate statistics to improve the website.</p>
+      <p>Cloudflare's analytics beacon does not set analytics cookies, store visitor data in your browser, or fingerprint visitors to track them over time. Cloudflare receives connection information, including the IP address, as part of handling the request and discards the IP address at its nearest data centre. URL query strings are excluded from analytics. Website statistics are available for up to six months. See <a href="https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/">Cloudflare's analytics privacy information</a> and <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
+      <p>Website analytics is separate from BRAG app analytics. You can disable website analytics below. We remember your choice in your browser, honour previous opt-outs, and respect Global Privacy Control and Do Not Track. Your choice applies to future page loads in this browser.</p>
+      <div data-website-analytics-settings hidden>
+        <p role="status"></p>
+        <button class="button button-outline" type="button">Disable website analytics</button>
+      </div>
       <h2>Who this applies to</h2>
       <p>The app is intended for users aged 13 and older. By using Brag, you confirm you are at least 13 years old.</p>
       <h2>What we collect</h2>
@@ -74,13 +77,13 @@
       <p>If you are in the EU or EEA, we process your data under the following legal bases:</p>
       <ul>
         <li><strong>Contract performance</strong> - to provide the app's services you signed up for.</li>
-        <li><strong>Legitimate interests</strong> - to improve the app, prevent abuse, run analytics, and enforce rate limits.</li>
+        <li><strong>Legitimate interests</strong> - to improve the app and website, prevent abuse, run analytics, and enforce rate limits.</li>
         <li><strong>Consent</strong> - for optional notifications, which you can withdraw at any time in iOS Settings.</li>
       </ul>
       <h2>Data storage and security</h2>
       <p>Your data is stored via Supabase. Row-level security is used so other users cannot access your entries. Sessions are stored using iOS secure storage. Data is encrypted in transit.</p>
       <h2>International transfers</h2>
-      <p>Your data may be processed in the United States or other countries where Supabase, Groq, PostHog, RevenueCat, Apple, or their subprocessors operate. These providers maintain appropriate safeguards where required.</p>
+      <p>Your data may be processed in the United States or other countries where Supabase, Groq, PostHog, RevenueCat, Apple, Cloudflare, or their subprocessors operate. These providers maintain appropriate safeguards where required.</p>
       <h2>Deleting your data</h2>
       <p>You can permanently delete your account and all associated data at any time from <strong>Settings -&gt; Delete account</strong>. This removes your entries, profile, and auth record immediately and cannot be undone. You can also export your data from <strong>Settings -&gt; Export CSV</strong>.</p>
       <p>We retain your data for as long as your account is active. Accounts with no sign-in activity for 3 years may be deleted after reasonable notice.</p>

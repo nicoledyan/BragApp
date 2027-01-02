@@ -1,23 +1,66 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
-const source=fs.readFileSync(require('path').join(__dirname, '../assets/analytics.js'),'utf8');
-function boot(host='bragbag.app',choice=null,session=new Map(),referrer='https://www.google.com/search?q=private',search='?email=private@example.com&utm_source=instagram&utm_campaign=launch-1'){
- const store=new Map(choice?[['brag_website_analytics',choice]]:[]), scripts=[], captures=[], handlers={}, choices={};let options;
- const element=()=>({hidden:false,addEventListener(name,fn){this[name]=fn;},focus(){},setAttribute(){},appendChild(){},querySelector(selector){return choices[selector]??=(element());}});
- const panel=element();const sdk={register(){},opt_in_capturing(){},opt_out_capturing(){this.stopped=true;},capture(event,properties){const value=options.before_send({event,properties});if(value)captures.push(value);}};
- const doc={referrer,body:{appendChild(){}},head:{appendChild(s){scripts.push(s);}},createElement(tag){return tag==='section'?panel:element();},querySelector(){return element();},addEventListener(n,fn){handlers[n]=fn;}};
- const location={hostname:host,host,pathname:'/brag-book/',origin:'https://'+host,search,href:'https://'+host+'/brag-book/'};
- const window={BRAG_ANALYTICS:{token:'test',host:'https://us.i.posthog.com'},posthog:{init(token,opt){options=opt;opt.loaded(sdk);}}};
- vm.runInNewContext(source,{window,document:doc,location,URL,URLSearchParams,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},sessionStorage:{getItem:k=>session.get(k)??null,setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)}});
- return {session,window,scripts,captures,handlers,choices,panel,sdk,store,get options(){return options;}};
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+
+const source = fs.readFileSync(path.join(__dirname, '../assets/analytics.js'), 'utf8');
+const choiceKey = 'brag_website_analytics';
+
+function boot({ host = 'bragbag.app', choice, globalPrivacyControl, doNotTrack, blocked = false } = {}) {
+  const values = { ph_phc_old_posthog: 'legacy identifier', __ph_opt_in_out_phc_old: '1', unrelated: 'keep' };
+  if (choice) values[choiceKey] = choice;
+  const scripts = [];
+  const session = new Map([['brag_website_source', 'legacy attribution']]);
+  let reloads = 0;
+  const button = { hidden: false, addEventListener(event, callback) { this[event] = callback; } };
+  const status = {};
+  const settings = { hidden: true, querySelector(selector) { return selector === 'button' ? button : status; } };
+  const document = {
+    querySelector() { return settings; },
+    createElement() { return { setAttribute(key, value) { this[key] = value; } }; },
+    body: { appendChild(script) { scripts.push(script); } }
+  };
+  const localStorage = Object.assign(values, {
+    getItem(key) { if (blocked) throw new Error('blocked'); return this[key] ?? null; },
+    setItem(key, value) { this[key] = value; },
+    removeItem(key) { delete this[key]; }
+  });
+  vm.runInNewContext(source, {
+    navigator: { globalPrivacyControl, doNotTrack },
+    location: { hostname: host, reload() { reloads++; } },
+    document,
+    localStorage,
+    sessionStorage: { removeItem(key) { session.delete(key); } }
+  });
+  return { scripts, localStorage, session, button, settings, status, get reloads() { return reloads; } };
 }
-let a=boot();assert.equal(a.scripts.length,0);a.choices['[data-analytics-accept]'].click();assert.equal(a.scripts.length,1);a.scripts[0].onload();assert.equal(a.captures.length,1);assert.equal(a.captures[0].event,'$pageview');assert(!JSON.stringify(a.captures).includes('private'));assert.equal(a.options.disable_session_recording,true);assert.equal(a.options.autocapture,false);
-a.window.bragTrack('template_copied',{resource:'brag-book-template',clipboard:'secret'});assert.equal(a.captures.at(-1).properties.clipboard,undefined);
-a.handlers.click({target:{closest(){return {href:'https://apps.apple.com/us/app/brag/id6760629486',dataset:{},closest(){return null;}}}}});assert.equal(a.captures.at(-1).event,'app_store_clicked');
-let count=a.captures.length;a.choices['[data-analytics-decline]'].click();a.window.bragTrack('app_store_clicked');assert.equal(a.captures.length,count);assert(a.sdk.stopped);
-let b=boot('127.0.0.1');assert.equal(b.scripts.length,0);assert.equal(b.window.bragTrack,undefined);
-let c=boot('bragbag.app','declined');assert.equal(c.scripts.length,0);assert(c.panel.hidden);
-let d=boot();d.choices['[data-analytics-accept]'].click();d.choices['[data-analytics-decline]'].click();d.scripts[0].onload();assert.equal(d.captures.length,0);
-let e=boot('bragbag.app','accepted');assert.equal(e.scripts.length,1);e.scripts[0].onload();assert.equal(e.captures.length,1);assert.equal(e.options.before_send({event:'$pageview',properties:{token:'project',distinct_id:'visitor',email:'secret'}}).properties.token,'project');
-let next=boot('bragbag.app','accepted',e.session,'https://bragbag.app/','');next.scripts[0].onload();assert.equal(next.captures[0].properties.utm_source,'instagram');assert.equal(next.captures[0].properties.referrer_host,'www.google.com');
-assert.equal(a.options.before_send({event:'$pageview',properties:{token:'project',distinct_id:'visitor',email:'secret'}}),null);
-console.log('PASS: consent gating, returning consent, local-preview exclusion, opt-out, loading race, URL scrubbing, template privacy, and App Store click capture. No network events sent.');
+
+const visitor = boot();
+assert.equal(visitor.scripts.length, 1);
+assert.equal(visitor.scripts[0].type, 'module');
+assert.equal(visitor.scripts[0].src, 'https://static.cloudflareinsights.com/beacon.min.js');
+assert.match(JSON.parse(visitor.scripts[0]['data-cf-beacon']).token, /^[a-f0-9]{32}$/);
+assert.equal(visitor.localStorage[choiceKey], undefined);
+assert.equal(visitor.localStorage.ph_phc_old_posthog, undefined);
+assert.equal(visitor.localStorage.__ph_opt_in_out_phc_old, undefined);
+assert.equal(visitor.localStorage.unrelated, 'keep');
+assert.equal(visitor.session.has('brag_website_source'), false);
+visitor.button.click();
+assert.equal(visitor.localStorage[choiceKey], 'declined');
+assert.equal(visitor.reloads, 1);
+
+const declined = boot({ choice: 'declined' });
+assert.equal(declined.scripts.length, 0);
+assert.equal(declined.button.textContent, 'Enable website analytics');
+declined.button.click();
+assert.equal(declined.localStorage[choiceKey], undefined);
+assert.equal(declined.reloads, 1);
+
+assert.equal(boot({ choice: 'accepted' }).scripts.length, 1);
+assert.equal(boot({ host: 'www.bragbag.app' }).scripts.length, 1);
+assert.equal(boot({ host: 'localhost' }).scripts.length, 0);
+assert.equal(boot({ host: 'nicoledyan.github.io' }).scripts.length, 0);
+assert.equal(boot({ globalPrivacyControl: true, choice: 'accepted' }).scripts.length, 0);
+assert.equal(boot({ doNotTrack: '1' }).scripts.length, 0);
+assert.equal(boot({ blocked: true }).scripts.length, 0);
+console.log('PASS: Cloudflare beacon, legacy opt-outs, browser privacy signals, preview exclusion, opt-out controls and obsolete storage cleanup. No network events sent.');

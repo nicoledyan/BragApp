@@ -8,7 +8,6 @@
     try {
       await navigator.clipboard.writeText(source.textContent.trim());
       status.textContent = 'Copied. Paste it wherever you keep your wins.';
-      window.bragTrack?.('template_copied', { resource: source.id });
     } catch (_) {
       var selection = window.getSelection();
       var range = document.createRange();

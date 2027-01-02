@@ -20,9 +20,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build public website
-        env:
-          POSTHOG_API_KEY: ${{ vars.POSTHOG_API_KEY }}
-          POSTHOG_API_HOST: ${{ vars.POSTHOG_API_HOST }}
         run: python scripts/build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
